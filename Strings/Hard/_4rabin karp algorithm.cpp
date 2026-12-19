@@ -6,7 +6,6 @@
 
 #include <iostream>
 #include <string>
-#include <cmath>
 #include <vector>
 using namespace std;
 
@@ -27,7 +26,7 @@ vector<int> brute(const string& text, const string& pattern){
     return indices;
 }
 //  ||     this is almost the same just few modifications
-//  ||     like it compares in place directly without creating a substring
+//  ||     like it compares in place directly
 // \||/    without creating a substring
 //  \/
 vector<int> brute1(const string& text, const string& pattern){
@@ -60,7 +59,7 @@ vector<int> rabin_karp(const string& text, const string& pattern){
     // high will hold B^(m-1), the weight of the leftmost character. It is needed later to remove that character when the window slides.
     vector<int> indices;
 
-    for (int k = 0; k < m - 1; ++k) high = high * B % MOD;
+    for (int k = 0; k < m - 1; ++k) high = (high * B) % MOD;
     // This multiplies by B exactly m-1 times, so high = B^(m-1) mod M
     // basically it reduces spurious hits by taking MOD so high and then taking high = high % MOD
 
