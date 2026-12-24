@@ -52,6 +52,53 @@ vector<int> find_using_z_function(const string& text, const string& pattern){
     return indices;
 }
 
+vector<int> zfunction(const string& text, const string& pattern){
+    int m = pattern.size();
+    int n = text.size();
+    string combined;
+    combined.reserve(m+n+1);
+    for (char ch : pattern) combined.push_back(ch);
+    combined.push_back(-1);
+    for (char ch : text) combined.push_back(ch);
+    vector<int> z(combined.size(),0);
+
+    int right = 0;
+    int left = -1;
+
+    for (int k = 1 ; k<z.size() ; k++){
+        if (k > right){
+            left = right = k;
+            while (right < combined.size() && combined[right] == combined[right-left]){
+                right++;
+            }
+            z[k]= right - left;
+            right--;
+        } else {
+            int k1 = k - left;
+            if (z[k1] < right - k + 1){
+                z[k] = z[k1];
+            } else {
+                left = k;
+                while (right<z.size() && combined[right] == combined[right - left]){
+                    right++;
+                }
+                z[k] = right - left;
+                right--;
+            }
+        }
+    }
+
+    vector<int> indices;
+    for (int textIndex{}; textIndex < n; ++textIndex){
+        int combinedIndex = m + 1 + textIndex;
+        if (z[combinedIndex] >= m){
+            indices.push_back(textIndex);
+        }
+    }
+
+    return indices;
+}
+
 int main(){
     string text{"ababcabcabababd"};
     string pattern{"ababd"};
