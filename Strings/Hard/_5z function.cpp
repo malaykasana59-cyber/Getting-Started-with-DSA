@@ -25,13 +25,12 @@ vector<int> find_using_z_function(const string& text, const string& pattern){
     int left{};
     int right{-1};  // Inclusive end of the current matching range
 
-    for (int i{1}; i < static_cast<int>(combined.size()); ++i){
+    for (int i{1}; i < combined.size(); ++i){
         if (i <= right){
             zArray[i] = min(right - i + 1, zArray[i - left]);
         }
 
-        while (i + zArray[i] < static_cast<int>(combined.size()) &&
-               combined[zArray[i]] == combined[i + zArray[i]]){
+        while (i + zArray[i] < combined.size() && combined[zArray[i]] == combined[i + zArray[i]]){
             ++zArray[i];
         }
 
